@@ -1,0 +1,10 @@
+#loginSection {
+    right: auto;
+    color: aqua;
+    width: fit-content;
+    height: 100px;
+}
+
+.hero-content {
+    justify-content: flex-end;
+}

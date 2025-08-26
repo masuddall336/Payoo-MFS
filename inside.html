@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inside</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+    <main>
+        <section id="addMoneySection" class="">
+            <div class="flex justify-center ">
+                <div class="mockup-phone px-10 h-195">
+                    <div class=""></div>
+                    <div class="hero  min-h-screen ">
+                        <div class="hero-content flex-col lg:flex-row-reverse ">
+                            <div class="card bg-base-100 w-full max-w-lg shrink-0 shadow-2xl ">
+                                <div class="card-body">
+                                    <div class="">
+                                        <div class="font-bold text-2xl">Available Blance</div>
+                                        <div class="text-5xl font-bold " id="ammo">00</div>
+                                    </div>
+                                    <div class="devider border-b-4 border-black-500 w-full"></div>
+                                    <div id="buttons">
+                                        <button class="btn btn-secondary addMoney" id="addMoneyButton">Add
+                                            Money</button>
+                                        <button class="btn btn-secondary cashOutButton">Cash out</button>
+                                    </div>
+                                    <div id="addMoneyyy" class="hero-content flex-col lg:flex-row-reverse ">
+                                        <div class="card bg-base-100 w-full max-w-lg shrink-0 shadow-2xl">
+                                            <h2 id="def" class="text-2xl font-bold">Chose Add Money or Cash out option
+                                            </h2>
+
+                                            <div id="addMoney" class="card-body hidden">
+                                                <fieldset class="fieldset ">
+                                                    <label class="label">Ammount</label>
+                                                    <input type="email" class="input" id="ammount"
+                                                        placeholder="adding ammount" />
+                                                    <label class="label">Password</label>
+                                                    <input type="password" class="input" id="pass"
+                                                        placeholder="your pin" />
+                                                    <button class="btn btn-neutral mt-4 " id="confirmButton">Confirm for
+                                                        add</button>
+                                                </fieldset>
+                                            </div>
+                                            <div id="withdrow" class="card-body hidden">
+                                                <fieldset class="fieldset">
+                                                    <label class="label">Ammount</label>
+                                                    <input type="email" class="input" id="withdorwAmmount"
+                                                        placeholder="Withdrow ammount" />
+                                                    <label class="label">Password</label>
+                                                    <input type="password" class="input" id="withdrowPass"
+                                                        placeholder="your pin" />
+                                                    <button class="btn btn-neutral mt-4 "
+                                                        id="withdrowConfirmButton">Confirm for withdrow</button>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+
+
+
+    <button id="logOut">Logout</button>
+
+    <script>
+        document.getElementById('logOut').addEventListener('click', function () {
+            console.log("clicked");
+            window.location.href = "/index.html"
+        })
+
+
+        document.getElementById('confirmButton').addEventListener('click', function () {
+
+            let takeAmmoutValue = document.getElementById("ammo");
+            let makeNum = parseInt(takeAmmoutValue.innerText);
+
+            let takeAmmoutInputValue = document.getElementById("ammount");
+            let makeNumVal = parseInt(takeAmmoutInputValue.value);
+
+            let pass = document.getElementById('pass')
+            if (pass.value === "1234") {
+                takeAmmoutValue.innerText = makeNum + makeNumVal;
+
+            } else {
+                alert("plese write a correct pin")
+            }
+
+            if (takeAmmoutValue.innerText === "NaN") {
+                takeAmmoutValue.innerText = "00"
+                alert('Input a valid ammout')
+            }
+        })
+
+
+        document.getElementById('withdrowConfirmButton').addEventListener('click', function () {
+            console.log("click withdrow");
+            let takeAmmoutValuee = document.getElementById("ammo");
+            let takeWithValuuue = document.getElementById('withdorwAmmount');
+            let takee = document.getElementById('withdrowPass')
+            if (takee.value === "1234") {
+                takeAmmoutValuee.innerText = parseInt(takeAmmoutValuee.innerText) - parseInt(takeWithValuuue.value);
+
+            } else {
+                alert("plese write correct pin")
+            }
+
+
+            let takeAmmoutValuue = document.getElementById("ammo");
+            if (takeAmmoutValuue.innerText === "NaN") {
+                takeAmmoutValuue.innerText = "00"
+                alert('Input a valid ammout')
+            }
+
+        })
+
+
+        document.getElementById('buttons').addEventListener('click', function (event) {
+            console.log(event.target.innerText);
+            let takeCashoutCard = document.getElementById('addMoney');
+            let takeWithdrowCard = document.getElementById("withdrow");
+            let takeDefault = document.getElementById('def');
+            if (event.target.innerText === "Add Money") {
+                takeCashoutCard.classList.remove("hidden");
+                takeWithdrowCard.classList.add('hidden')
+                takeDefault.classList.add('hidden');
+            } else {
+                takeWithdrowCard.classList.remove('hidden');
+                takeCashoutCard.classList.add('hidden');
+                takeDefault.classList.add('hidden');
+            }
+        })
+    </script>
+</body>
+
+</html>
